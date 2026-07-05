@@ -1,0 +1,684 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\usepackage{fancyhdr}
+\usepackage[table]{xcolor}
+\definecolor{AcademicBlue}{HTML}{1F77B4}
+\definecolor{LightAcademicBlue}{HTML}{DCEEFF}
+\definecolor{TableHeaderBlue}{HTML}{CFE8FF}
+\usepackage[colorlinks=true,linkcolor=AcademicBlue,urlcolor=AcademicBlue,citecolor=AcademicBlue]{hyperref}
+
+\graphicspath{{report_assets/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.15\baselineskip plus 0.1\baselineskip}
+\setlength{\tabcolsep}{3pt}
+\setlength{\headheight}{15pt}
+\emergencystretch=2em
+\renewcommand{\baselinestretch}{1.15}
+\renewcommand{\arraystretch}{1.25}
+\setlist[itemize]{leftmargin=0.45in,itemsep=0.2em,topsep=0.35em,parsep=0pt}
+\setlist[enumerate]{leftmargin=0.45in,itemsep=0.2em,topsep=0.35em,parsep=0pt}
+
+% Two-line vertical separation before each new section/subsection, as requested.
+\titlespacing*{\chapter}{0pt}{1.2\baselineskip}{1.15\baselineskip}
+\titlespacing*{\section}{0pt}{2\baselineskip}{0.75\baselineskip}
+\titlespacing*{\subsection}{0pt}{2\baselineskip}{0.55\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{1.5\baselineskip}{0.45\baselineskip}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\thead}[1]{\textbf{#1}}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\huge\bfseries\color{AcademicBlue}}
+  {Chapter \thechapter:}{0.5em}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{AcademicBlue}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{AcademicBlue}}
+  {\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{AcademicBlue}}
+  {\thesubsubsection}{1em}{}
+
+\captionsetup[table]{position=bottom,labelfont={bf,color=AcademicBlue},textfont={color=AcademicBlue},skip=6pt}
+\captionsetup[figure]{labelfont={bf,color=AcademicBlue},textfont={color=AcademicBlue}}
+\AtBeginDocument{\arrayrulecolor{AcademicBlue}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{ECE 2100}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[R]{ECE 2100}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\makeatletter
+\patchcmd{\chapter}{\if@openright\cleardoublepage\else\clearpage\fi}{}{}{}
+
+\newcommand{\compactlistoffigures}{%
+  \section*{\listfigurename}%
+  \@starttoc{lof}%
+}
+\newcommand{\compactlistoftables}{%
+  \section*{\listtablename}%
+  \@starttoc{lot}%
+}
+\makeatother
+
+\begin{document}
+
+\begin{titlepage}
+\setlength{\parskip}{0pt}
+\centering
+\vspace*{0.3in}
+{\large\bfseries\color{AcademicBlue} Heaven's Light is Our Guide\par}
+\vspace{0.55in}
+{\Large\bfseries\color{AcademicBlue} ScholarSphere: A Full-Stack Educational Learning Management System\par}
+\vspace{0.45in}
+{\large\bfseries\color{AcademicBlue} Submitted By\par}
+\vspace{0.15in}
+\begin{tabular}{|P{3.8in}|P{1.25in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Member} & \thead{Roll} \\
+\hline
+Zaid Hossain & 2310043 \\
+\hline
+MD. Tanvir Hossain Bhuiyan & 2310057 \\
+\hline
+MD. Raouf Sazid & 2310059 \\
+\hline
+\end{tabular}
+
+\vspace{0.45in}
+{\large\bfseries\color{AcademicBlue} Course Title\par}
+{\large Software Development Project- I (ECE-2100)\par}
+
+\vspace{0.45in}
+{\large\bfseries\color{AcademicBlue} Supervised By\par}
+\vspace{0.12in}
+\begin{tabular}{|P{5.5in}|}
+\hline
+\centering
+Dr. Md. Anwar Hossain\\
+Professor\\
+Department of Electrical \& Computer Engineering\\
+Rajshahi University of Engineering \& Technology (RUET) \tabularnewline
+\hline
+\end{tabular}
+
+\vfill
+{\bfseries\color{AcademicBlue} Department of Electrical \& Computer Engineering\par}
+{Faculty of Electrical \& Computer Engineering\par}
+{\bfseries\color{AcademicBlue} Rajshahi University of Engineering \& Technology (RUET)\par}
+{Rajshahi-6204, Bangladesh\par}
+{July 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Acknowledgment}
+\addcontentsline{toc}{chapter}{Acknowledgment}
+All praise belongs to Almighty Allah, whose blessings made it possible to complete this software development project and prepare this report. We express our sincere gratitude to our supervisor, Dr. Md. Anwar Hossain, Professor, Department of Electrical \& Computer Engineering, Rajshahi University of Engineering \& Technology (RUET), for his guidance, constructive feedback, and encouragement throughout the development of ScholarSphere.
+
+We are also thankful to the Department of Electrical \& Computer Engineering for providing an academic environment where practical software design, implementation, and documentation could be exercised as part of ECE-2100. Finally, we acknowledge the support of our classmates, families, and the open-source communities behind the technologies used in this project.
+
+\clearpage
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+ScholarSphere is a full-stack Learning Management System designed for structured online education, with particular relevance to Bangladeshi SSC, HSC, admission, and university-support learning environments. The platform integrates course discovery, secure user authentication, paid enrollment, lecture delivery, course notes, timed MCQ examinations, result analysis, progress tracking, instructor/admin management, and a gated AI learning assistant into one web application.
+
+The system uses a React and Vite frontend, an Express.js backend, MongoDB with Mongoose for persistence, JWT-based authentication, bcrypt password hashing, role-based access control, SSLCommerz sandbox payment processing, Cloudinary and Google Drive content handling, Nodemailer notifications, and Gemini AI support. Students can enroll in courses, watch protected lectures, access notes, take exams, review solutions, and view progress. Teachers and administrators can manage courses, notes, classes, users, exams, enrollments, and analytics.
+
+Compared with global platforms such as Coursera, Udemy Business, and Moodle, and local platforms such as 10 Minute School and Shikho, ScholarSphere is smaller in scale but directly aligned with local academic coaching operations. Its industrial relevance lies in its reusable architecture for EdTech startups, coaching centers, academic departments, and course-commerce services that require local payment support, learning analytics, guardian communication, and controlled digital content distribution.
+
+\clearpage
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\vspace{1.2\baselineskip}
+\compactlistoffigures
+\vspace{1.2\baselineskip}
+\compactlistoftables
+\endgroup
+\clearpage
+
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+
+\section{Introduction}
+Digital education platforms have become a major part of modern academic delivery. Students now expect searchable course catalogs, recorded lectures, downloadable resources, online tests, automated feedback, and flexible access from browsers or mobile devices. At the same time, instructors and administrators need controlled enrollment, simple content management, payment records, student progress visibility, and communication tools.
+
+ScholarSphere addresses these needs through a full-stack web-based Learning Management System. It combines the public course discovery model of online education platforms with the administrative controls needed by a local coaching center or academic department. The system is not only a course showcase; it includes authentication, role authorization, course ownership checks, payment-driven enrollment, lecture delivery, notes, MCQ exams, results, student dashboards, teacher/admin panels, analytics, guardian notifications, and an AI assistant available only to eligible students.
+
+The project was developed as part of ECE-2100, Software Development Project-I. It demonstrates how a practical educational service can be designed through frontend engineering, backend API design, database modeling, third-party service integration, and formal documentation.
+
+\section{Problem Statement}
+Many small educational institutions and coaching teams manage online classes through disconnected tools: social media groups for announcements, video links for lectures, separate payment records, manually shared notes, spreadsheet-based enrollment lists, and independent forms for tests. This fragmented process creates several problems:
+\begin{itemize}
+\item Students may not clearly know which lectures, notes, and exams belong to their purchased course.
+\item Teachers need to repeatedly share links and manually verify whether a student has access.
+\item Administrators face difficulty tracking payments, enrollments, course content, and user roles in one place.
+\item Guardians receive limited visibility into learning progress and examination outcomes.
+\item Assessment data remains scattered, making performance analysis difficult.
+\item Generic platforms may not support Bangladeshi payment workflows or local coaching-center operations.
+\end{itemize}
+Therefore, the problem is to design and implement a unified, secure, and locally relevant LMS that can manage the complete cycle from course publication to enrollment, learning, assessment, progress review, and administrative reporting.
+
+\section{Project Objectives \& Outcomes}
+The main objective of ScholarSphere is to develop a functional educational platform that supports students, teachers, moderators, and administrators through role-specific workflows. The specific objectives are:
+\begin{enumerate}
+\item Implement secure user registration, login, logout, profile management, and Google login synchronization.
+\item Provide a searchable course catalog with details, instructors, demo videos, pricing, discounts, FAQs, and enrollment actions.
+\item Integrate SSLCommerz sandbox payment workflow and maintain transaction and enrollment records.
+\item Deliver course videos, Facebook group class links, and Google Drive/Docs notes to authorized learners.
+\item Support timed MCQ exams with automatic grading, result storage, solution review, and guardian email notification.
+\item Build administrator and teacher panels for managing users, roles, courses, notes, classes, exams, and analytics.
+\item Provide dashboards for students and teachers, including enrolled courses, quick actions, and progress visualization.
+\item Add a gated AI assistant that helps enrolled students while remaining hidden during exam sessions.
+\item Document the system architecture, implementation, requirements, project management, and future development scope.
+\end{enumerate}
+
+\begin{longtable}{|P{2.25in}|P{3.9in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Course outcome area} & \thead{ScholarSphere achievement} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Course outcome area} & \thead{ScholarSphere achievement} \\
+\hline
+\endhead
+CO1: Requirement analysis and problem formulation & Identified gaps in fragmented online education workflows and translated them into functional and non-functional requirements. \\
+\hline
+CO2: Software architecture and database design & Designed a client-server LMS architecture with Express routes, MongoDB/Mongoose models, role access, and third-party integrations. \\
+\hline
+CO3: Implementation and integration & Built React pages, backend APIs, authentication, payment flow, content management, exams, dashboards, and AI assistant features. \\
+\hline
+CO4: Testing, documentation, and teamwork & Prepared manual test scenarios, organized team responsibilities, documented implementation, and created an academic project report. \\
+\hline
+\caption{Project objectives mapped with course outcomes}\\
+\end{longtable}
+
+\section{Significance of the Study}
+The project is significant because it joins several practical software engineering concerns in a single academic system: authentication, authorization, database relationships, media delivery, payment handling, automated assessment, analytics, notification, and AI-assisted learning. These concerns are common in real EdTech products and therefore make the project valuable beyond a simple classroom demonstration.
+
+For students, ScholarSphere provides a structured place to discover courses, learn from videos, read notes, and evaluate performance through exams. For teachers, it reduces repeated manual content sharing. For administrators, it centralizes user management, enrollment monitoring, course setup, and reporting. For guardians, result and progress communication improves transparency.
+
+\section{Scope of the Project}
+The scope of ScholarSphere covers a web-based LMS prototype suitable for local academic course delivery. It includes user authentication, course catalog browsing, paid enrollment, coupon support, lecture and notes access, MCQ examinations, result analysis, dashboards, admin management, teacher-related features, contact handling, Q\&A, and AI assistance. The application is designed for browser-based use with a React frontend and an Express/MongoDB backend.
+
+The current version is a development-grade academic implementation. It uses SSLCommerz in sandbox mode, local or configured cloud services for assets, and seed data for demonstration courses such as HSC Physics, Chemistry, Higher Math, SSC Crash Course, and Circuit \& Systems-I. Production deployment would require a hardened environment configuration, live payment credentials, monitoring, backup policy, complete automated testing, and long-term content governance.
+
+\section{Competitor Comparison}
+ScholarSphere was compared with established global and Bangladeshi education platforms to identify its relative strengths and limitations. The comparison is not intended to claim that ScholarSphere matches their scale; instead, it shows how this academic project addresses a narrower but locally meaningful problem.
+
+\begin{longtable}{|P{1.2in}|P{2.15in}|P{2.8in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Platform} & \thead{Main positioning} & \thead{ScholarSphere comparison} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Platform} & \thead{Main positioning} & \thead{ScholarSphere comparison} \\
+\hline
+\endhead
+Coursera & Global course and credential platform with university and industry partners. & ScholarSphere focuses on local course commerce, SSC/HSC/admission learning workflows, and institution-controlled content rather than global credential marketplaces. \\
+\hline
+Udemy Business & Enterprise learning platform for workforce upskilling, skill analytics, and curated business course collections. & ScholarSphere is aimed at academic coaching and student assessment, not corporate training, but similar admin analytics ideas can be adapted. \\
+\hline
+Moodle LMS & Mature open-source LMS with extensive customization, plugins, integrations, accessibility, and institutional deployment history. & ScholarSphere is less extensible but simpler for a small team: payment, course sales, notes, exams, dashboards, and AI help are bundled into one focused application. \\
+\hline
+10 Minute School & Large Bangladeshi EdTech platform with live/recorded courses, app ecosystem, MCQ bank, and broad student reach. & ScholarSphere has a smaller content base but demonstrates full ownership of backend APIs, admin workflows, SSLCommerz integration, and local LMS customization. \\
+\hline
+Shikho & Bangladeshi learning platform with animated lessons, notes, practice tests, live tests, and performance reports. & ScholarSphere shares the goal of structured school/college learning while emphasizing configurable course management, instructor panels, guardian notification, and AI assistant access control. \\
+\hline
+\caption{Competitor comparison}\\
+\end{longtable}
+
+The comparison shows that ScholarSphere is positioned as a localized, controllable, and extensible LMS prototype. Its main advantage is not market size, but its ability to combine Bangladeshi course-selling requirements, academic exams, guardian feedback, and teacher/admin operations in a project that can be adapted by smaller institutions.
+
+\section{Industrial Relevance}
+The industrial relevance of ScholarSphere lies in the continuing growth of online education, hybrid coaching, remote assessment, and digital academic administration. A practical EdTech product must support more than video hosting; it must manage identity, payment, content rights, progress data, assessment records, and operational dashboards. ScholarSphere demonstrates these product concerns through a real full-stack implementation.
+
+\begin{itemize}
+\item Coaching centers can use similar architecture to sell courses, distribute class videos, collect payments, manage students, and run MCQ assessments.
+\item Academic departments can adapt the system for course resource sharing, internal quizzes, result tracking, and student progress review.
+\item EdTech startups can extend the implementation into a software-as-a-service product with tenant management, analytics, subscription plans, and mobile applications.
+\item Teachers can use the workflow to reduce manual administration and focus more on content quality and student support.
+\item The integration of payment, AI support, email notification, content storage, and analytics reflects common industry-grade service composition.
+\end{itemize}
+From an employability perspective, the project practices skills directly relevant to software roles: REST API design, React routing, database modeling, authentication, third-party API integration, secure middleware, UI state management, payment gateway callbacks, documentation, and project teamwork.
+
+\chapter{Requirements \& Tools}
+
+\section{Introduction}
+This chapter describes the requirements and development tools used in ScholarSphere. The system is divided into client-side, server-side, database, and external service layers. Requirements were derived by studying the project source code, existing documentation, and the expected workflows of students, teachers, and administrators.
+
+\section{Hardware Requirements}
+ScholarSphere is a web application and therefore does not require specialized end-user hardware. The development and demonstration environment should support Node.js, a modern browser, network access, and a MongoDB connection. For production deployment, the hardware requirements depend on traffic, video delivery strategy, and database size.
+\begin{itemize}
+\item Developer machine: Core i5/Ryzen 5 or equivalent processor, 8 GB RAM or higher, and 5 GB free storage.
+\item Server environment: Linux/Windows server or cloud VM capable of running Node.js and connecting to MongoDB.
+\item Client device: desktop, laptop, tablet, or mobile device with a modern Chromium, Firefox, Safari, or Edge browser.
+\item Network: stable internet connection for API access, external media, Google Drive content, payment gateway, email, and AI services.
+\end{itemize}
+
+\section{Software Requirements}
+\begin{longtable}{|P{0.65in}|P{1.55in}|P{3.9in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{ID} & \thead{Requirement} & \thead{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{ID} & \thead{Requirement} & \thead{Description} \\
+\hline
+\endhead
+FR-01 & User authentication & Students, teachers, moderators, and admins can register, login, logout, and maintain profile data. \\
+\hline
+FR-02 & Role-based authorization & Protected APIs verify JWT tokens and restrict actions according to user role. \\
+\hline
+FR-03 & Course catalog & Users can browse courses, view details, instructors, prices, discounts, demo videos, and FAQs. \\
+\hline
+FR-04 & Payment and enrollment & Students can initiate SSLCommerz sandbox payments and become enrolled after successful transaction callbacks. \\
+\hline
+FR-05 & Lecture access & Enrolled students can watch course videos and Facebook-group class links through the learning interface. \\
+\hline
+FR-06 & Notes management & Teachers/admins can add Google Drive/Docs notes; students can access global and enrolled-course notes. \\
+\hline
+FR-07 & Exam management & Teachers/admins can create MCQ exams with duration, marks, and correct answers. \\
+\hline
+FR-08 & Exam participation & Students can take timed exams, submit answers, receive grades, and review solutions. \\
+\hline
+FR-09 & Progress and analytics & Dashboards show enrollments, results, progress charts, revenue, and summary statistics. \\
+\hline
+FR-10 & AI assistant & Eligible enrolled students can ask academic questions through a Gemini-powered chatbot outside exam sessions. \\
+\hline
+\caption{Functional requirements}\\
+\end{longtable}
+
+\begin{longtable}{|P{1.5in}|P{4.65in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Quality attribute} & \thead{Implementation relevance} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Quality attribute} & \thead{Implementation relevance} \\
+\hline
+\endhead
+Security & JWT authentication, bcrypt password hashing, httpOnly cookie support, role middleware, Helmet, rate limiting, and course access checks. \\
+\hline
+Usability & Responsive React pages, clear route structure, course cards, dashboards, exam instructions, and result breakdowns. \\
+\hline
+Maintainability & Separate controllers, models, routes, middleware, reusable frontend components, and centralized API helper functions. \\
+\hline
+Scalability & REST-based backend and MongoDB models can be deployed on cloud infrastructure and extended with caching or media CDN support. \\
+\hline
+Reliability & Payment callbacks, transaction records, enrollment uniqueness, and non-blocking email notifications reduce common workflow failures. \\
+\hline
+Extensibility & New courses, notes, exams, coupons, statistics, and AI policies can be added without replacing the whole architecture. \\
+\hline
+\caption{Non-functional requirements}\\
+\end{longtable}
+
+\section{Programming Languages \& Frameworks}
+\begin{longtable}{|P{1.2in}|P{2.05in}|P{2.9in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Layer} & \thead{Technology} & \thead{Purpose} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Layer} & \thead{Technology} & \thead{Purpose} \\
+\hline
+\endhead
+Frontend & React 19, Vite, React Router, Chart.js, Markdown-It & Single-page UI, routing, charts, markdown rendering, and fast development build. \\
+\hline
+Backend & Node.js, Express.js & REST API server, middleware chain, route/controller separation, and business logic. \\
+\hline
+Database & MongoDB, Mongoose & Document data storage for users, courses, enrollments, exams, results, transactions, notes, and settings. \\
+\hline
+Authentication & JWT, bcryptjs, Firebase Admin/Client & Token-based session handling, password hashing, and Google login verification. \\
+\hline
+Media and files & Multer, Cloudinary, Google Drive links & Profile/course image handling and external note/video delivery. \\
+\hline
+Payment and email & SSLCommerz LTS, Nodemailer & Payment initiation/callback processing and invoice/guardian notifications. \\
+\hline
+AI & @google/genai, Gemini model & Student learning assistant restricted by enrollment and disabled during exams. \\
+\hline
+\caption{Technology stack}\\
+\end{longtable}
+
+\section{Development Tools}
+\begin{itemize}
+\item Visual Studio Code or an equivalent editor for source code editing.
+\item Node.js and npm for backend and frontend package management.
+\item Vite development server for frontend execution on localhost.
+\item MongoDB or MongoDB Atlas for database storage.
+\item Browser developer tools for UI inspection and network debugging.
+\item Git for version tracking and collaboration.
+\item Postman, Thunder Client, or browser-based API calls for endpoint verification.
+\item Seed scripts for demonstration users, courses, notes, exams, and coupons.
+\end{itemize}
+
+\section{System Architecture Overview}
+ScholarSphere follows a client-server architecture. The React frontend sends authenticated requests to the Express backend. The backend validates tokens, applies role and access middleware, executes controller logic, stores persistent data in MongoDB, and communicates with external services when needed. Course content is delivered through stored URLs and cloud services rather than directly storing large media files in the database.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{architecture.png}
+\caption{ScholarSphere system architecture}
+\end{figure}
+
+The architecture separates responsibilities clearly. The frontend is responsible for route-level views and user interaction. The backend is responsible for business rules such as enrollment validation, hiding correct exam answers from students, payment success handling, and role enforcement. The database stores normalized references between users, courses, enrollments, transactions, notes, exams, and results.
+
+\chapter{System Implementation}
+
+\section{Introduction}
+ScholarSphere is implemented as two main applications: a backend REST API and a frontend single-page application. The backend exposes endpoints for users, courses, subjects, transactions, coupons, notes, settings, progress, exams, statistics, enrollments, contact messages, questions, and chat. The frontend consumes these APIs through routed React pages and reusable components.
+
+\section{Module-wise Implementation}
+\begin{longtable}{|P{1.7in}|P{4.45in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Module} & \thead{Implementation details} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Module} & \thead{Implementation details} \\
+\hline
+\endhead
+Authentication and user management & User registration, login, logout, Google login, JWT issuing, httpOnly cookie support, profile update, profile image upload, and role update. Passwords are hashed with bcrypt and protected routes verify tokens through middleware. \\
+\hline
+Backend API and middleware & The Express API is organized through route, controller, model, middleware, and configuration layers. It centralizes CORS, cookie parsing, JSON parsing, Helmet, rate limiting, health checks, 404 handling, and global error handling. \\
+\hline
+Role and access control & Middleware distinguishes student, teacher, moderator, and admin privileges. Course access middleware verifies that students have purchased/enrolled in a course before accessing protected content. \\
+\hline
+Course management & Admin/teacher workflows create, update, delete, and list courses. Course data includes title, thumbnail, demo video, class type, price, discount, instructors, subjects, overview, FAQ, Facebook group links, and videos. \\
+\hline
+Payment and enrollment & Transactions are created before payment. SSLCommerz sandbox callbacks validate payments, update transaction status, create unique enrollments, update purchased courses, increment enrollment counts, and send invoices. \\
+\hline
+Notes and learning resources & Global notes are available to logged-in users, while course notes require enrollment or privileged roles. Google Drive/Docs links are validated and stored as note resources. \\
+\hline
+Exam and result system & Teachers/admins manage exams. Students receive exam questions without correct answers, submit selected options, and the backend calculates score, correct/wrong counts, result records, and solution review data. \\
+\hline
+Dashboards and analytics & Student dashboards show enrollments and quick learning actions. Teacher/admin pages support course, class, note, user, exam, enrollment, transaction, and statistics management. \\
+\hline
+AI learning assistant & A floating chatbot uses Gemini through the backend. It is available only to students with purchased courses and is hidden during exam routes to reduce misuse. \\
+\hline
+\caption{Module-wise implementation summary}\\
+\end{longtable}
+
+\subsection{Authentication, Backend API, and Security}
+The backend authentication middleware reads JWT tokens from an httpOnly cookie or from the Authorization bearer header. After verification, it loads the user record and attaches a safe user object to the request. Role-specific middleware blocks unauthorized actions, while course access middleware prevents unenrolled students from opening protected course materials.
+
+The backend API layer was one of the critical implementation areas of the project. Express routes are separated by domain: users, courses, subjects, transactions, coupons, notes, settings, progress, exams, statistics, enrollments, contact messages, questions, and chat. Controllers handle business logic, models define persistent data structure, middleware enforces security and access rules, and configuration files isolate database, upload, payment, Firebase, and email setup.
+
+Security-oriented packages such as Helmet and express-rate-limit are configured in the Express application. Passwords are stored only after bcrypt hashing. Exam answer protection is also treated as a security concern: student-facing exam retrieval removes correct options before the exam begins.
+
+\subsection{Course, Content, and Enrollment Flow}
+Courses are stored with structured metadata including class type, instructor references, lecture count, exam count, price, discount price, overview, description, FAQ, subjects, Facebook group link, and video lists. The learning page combines standard videos and Facebook group class videos into a single playlist-like interface. The platform supports YouTube and Google Drive video URLs through embed conversion utilities.
+
+Enrollment is connected to the payment module. When a user initiates payment, transaction metadata is generated and sent to SSLCommerz. After successful validation, the backend creates an enrollment record, updates the user's purchased course list, increments course enrollment count, and can send invoice email. This flow models how a paid LMS must connect commerce and access control.
+
+\subsection{Payment System}
+The payment system uses SSLCommerz in sandbox mode. A payment initiation request validates course and user information, records a transaction with an initiated status, and forwards payment metadata to the gateway. Success, failure, cancellation, and IPN callbacks update the transaction state. On successful validation, the backend creates the enrollment, links the course with the user account, updates course statistics, and sends invoice information by email.
+
+This module is industrially important because payment-gated course access is a common requirement for EdTech products. The project demonstrates the practical backend responsibilities of payment integration: transaction ID generation, amount handling, callback URL management, duplicate enrollment protection, status transitions, and post-payment access activation.
+
+\subsection{Exam, Result, and Progress Features}
+The exam module supports MCQ-based assessments with title, course reference, duration, total marks, pass marks, and question options. The frontend exam page includes a start screen, instructions, countdown timer, selected-option state, confirmation modal, and automatic submission when time expires. After submission, the backend grades each response and stores a result document containing score, answer breakdown, and correctness information.
+
+Result pages show score, correct answers, wrong answers, and detailed solution review. Progress pages use Chart.js to visualize exam performance, pass/fail ratio, and detailed result history. The backend also supports progress-style aggregation for students and guardians.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{student_workflow.png}
+\caption{Student learning workflow}
+\end{figure}
+
+\subsection{Notes, Q\&A, Contact, and AI Chatbot}
+Notes are implemented as global or course-specific resources. Global notes are useful for common academic resources, while course notes are restricted by enrollment. The Q\&A and contact modules provide channels for student interaction and administrative communication.
+
+The AI chatbot is implemented as a gated student assistant. The frontend shows it only for eligible students, and the backend verifies whether the student has purchased courses before allowing chat requests. It uses the Gemini model through the backend API and is hidden during exam routes. This design keeps the assistant useful for learning support while reducing misuse in assessment sessions.
+
+\section{Frontend Feature Implementation}
+The frontend uses React Router routes to separate public, student, teacher, and admin workflows. Lazy loading is applied to several pages to keep the initial application bundle more manageable. A centralized authentication context checks the current user with the backend and exposes login/logout actions to the rest of the app.
+
+\begin{itemize}
+\item Home and course catalog pages display course cards, thumbnails, pricing, and navigation to details.
+\item Course detail pages show overview, instructors, demo videos, FAQ, coupon-aware pricing, and enrollment actions.
+\item Student dashboard pages show current enrollments and shortcuts to learning, notes, exams, and profile.
+\item Learning pages embed videos, show playlists, and link to related notes and exams.
+\item Exam pages manage timer state, selected options, submit confirmation, and result navigation.
+\item Admin pages provide CRUD screens for courses, exams, notes, classes, and users.
+\item Teacher dashboard and progress pages display platform metrics and performance visualization.
+\item The chatbot component appears as a floating assistant only when the user is eligible.
+\end{itemize}
+
+\section{Database Design}
+MongoDB collections are modeled with Mongoose schemas. The most important entities are User, Course, Enrollment, Transaction, Exam, Result, Notes, Coupon, Subject, Progress, Settings, and Question. References connect users to purchased courses, courses to instructors and subjects, enrollments to users and courses, transactions to users and courses, exams to courses, and results to users and exams.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{data_model.png}
+\caption{Core data model}
+\end{figure}
+
+This data model supports both academic and business workflows. Academic workflows use courses, notes, exams, results, and progress. Business workflows use users, coupons, transactions, enrollments, and statistics. The unique enrollment index prevents duplicate enrollment records for the same user and course.
+
+\section{Testing and Evaluation}
+The project can be evaluated through manual end-to-end scenarios covering user registration, login, course browsing, payment initiation, enrollment callback, content access, notes access, exam submission, result viewing, and admin management.
+
+\begin{longtable}{|P{0.8in}|P{2.2in}|P{3.15in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Test ID} & \thead{Scenario} & \thead{Expected result} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Test ID} & \thead{Scenario} & \thead{Expected result} \\
+\hline
+\endhead
+TC-01 & Register a student with valid information & Account is created, password is hashed, and login token is issued. \\
+\hline
+TC-02 & Login with wrong password & Backend returns authentication failure and no protected data is exposed. \\
+\hline
+TC-03 & Open protected course notes without enrollment & Access is denied for student role. \\
+\hline
+TC-04 & Admin creates a new course & Course record appears in catalog with configured metadata. \\
+\hline
+TC-05 & Initiate course payment & Transaction is created and SSLCommerz payment session URL is returned. \\
+\hline
+TC-06 & Submit MCQ exam & Score, correct answers, wrong answers, and detailed result are stored. \\
+\hline
+TC-07 & Student opens exam before submission & Correct answer options are not sent to the frontend. \\
+\hline
+TC-08 & Eligible student opens chatbot & Chatbot responds through backend AI route; exam pages hide the chatbot. \\
+\hline
+TC-09 & Guardian progress route is requested by authorized user & Exam performance aggregation is returned. \\
+\hline
+TC-10 & Admin dashboard loads statistics & Student count, course count, enrollment count, and revenue metrics are shown. \\
+\hline
+\caption{Representative manual test cases}\\
+\end{longtable}
+
+\chapter{Project Management \& Participation}
+
+\section{Development Methodology}
+The project followed an iterative software development approach. Instead of attempting to complete all features at once, the team worked through requirements, database modeling, backend API implementation, frontend page development, integration, seed data preparation, testing, and documentation. This method allowed the team to verify one workflow at a time, such as login, course listing, payment, exams, and dashboard views.
+
+The implementation was organized around modules: authentication, backend API, courses, payments, enrollments, notes, exams, progress, statistics, and AI chat. Each module contains backend models/controllers/routes and corresponding frontend views or components. This modular structure improved maintainability and made it easier to divide work among team members.
+
+\section{Timeline / Gantt Chart}
+\begin{longtable}{|P{0.9in}|P{2.35in}|P{2.9in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Period} & \thead{Activity} & \thead{Output} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Period} & \thead{Activity} & \thead{Output} \\
+\hline
+\endhead
+Week 1 & Requirement analysis and study of LMS competitors & Defined users, modules, scope, and report structure. \\
+\hline
+Week 2 & Database and backend foundation & Created Express application, MongoDB connection, models, and base routes. \\
+\hline
+Week 3 & Authentication and course module & Implemented registration, login, roles, course CRUD, catalog, and details. \\
+\hline
+Week 4 & Enrollment and payment integration & Added transaction model, SSLCommerz sandbox workflow, coupons, and access control. \\
+\hline
+Week 5 & Learning resources and notes & Implemented video learning page, Google Drive notes, and course-specific resource access. \\
+\hline
+Week 6 & Exam and result system & Built exam CRUD, timed exam frontend, auto grading, results, and guardian notifications. \\
+\hline
+Week 7 & Dashboards, analytics, and AI assistant & Added admin/teacher/student dashboards, charts, stats, and Gemini chatbot. \\
+\hline
+Week 8 & Testing, seed data, documentation, and report & Prepared demo data, manual test cases, final documentation, and academic report. \\
+\hline
+\caption{Project timeline}\\
+\end{longtable}
+
+\section{Team Roles \& Contributions}
+The contribution distribution was updated according to the final team clarification. MD. Tanvir Hossain Bhuiyan handled the most critical backend-oriented work: backend API structure, payment integration, and chatbot workflow. The remaining frontend, exam, course, notes, dashboard, testing, and documentation work is distributed across the other team members while keeping the report presentation balanced.
+
+\begin{longtable}{|P{1.55in}|P{0.8in}|P{3.8in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Member} & \thead{Roll} & \thead{Primary contribution areas} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Member} & \thead{Roll} & \thead{Primary contribution areas} \\
+\hline
+\endhead
+Zaid Hossain & 2310043 & Course management workflow, admin course/class pages, notes/resource management, enrollment review, UI testing, seed data verification, and documentation support. \\
+\hline
+MD. Tanvir Hossain Bhuiyan & 2310057 & Backend API architecture, Express route/controller integration, authentication middleware coordination, SSLCommerz payment and transaction flow, enrollment activation logic, Gemini chatbot backend/frontend integration, and critical integration debugging. \\
+\hline
+MD. Raouf Sazid & 2310059 & Exam/result workflow, student progress visualization, student dashboard support, frontend learning-page refinement, Q\&A/contact feature review, manual test cases, and final report checking. \\
+\hline
+\caption{Team roles and contribution areas}\\
+\end{longtable}
+
+\section{Attendance \& Participation}
+The team maintained regular participation through project planning, implementation discussions, feature integration, testing, and documentation preparation. Since the project contains connected workflows, collaboration was necessary for aligning frontend routes with backend APIs and database models.
+
+\begin{longtable}{|P{1.7in}|P{1.1in}|P{3.35in}|}
+\hline
+\rowcolor{TableHeaderBlue}\thead{Member} & \thead{Participation} & \thead{Notes} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}\thead{Member} & \thead{Participation} & \thead{Notes} \\
+\hline
+\endhead
+Zaid Hossain & Regular & Participated in course/content, admin workflow, seed data, testing, and documentation review. \\
+\hline
+MD. Tanvir Hossain Bhuiyan & Regular & Participated in critical backend API, payment, chatbot, integration debugging, and coordination work. \\
+\hline
+MD. Raouf Sazid & Regular & Participated in exam/result, progress, student-facing features, testing, and documentation review. \\
+\hline
+\caption{Participation summary}\\
+\end{longtable}
+
+\section{Limitations and Future Work}
+ScholarSphere is a functional academic project, but several improvements are necessary before it can be considered production-ready. The current system should be strengthened with deployment infrastructure, monitoring, automated tests, and operational policies.
+\begin{itemize}
+\item Move SSLCommerz from sandbox to live mode after merchant verification and production callback testing.
+\item Store all secrets in secure environment variables and remove fallback secrets before deployment.
+\item Add automated backend unit tests, frontend component tests, and end-to-end tests for enrollment and exams.
+\item Improve progress tracking consistency across all lecture and exam workflows.
+\item Add CI/CD, production logging, database backup, error monitoring, and role audit logs.
+\item Improve accessibility, keyboard navigation, mobile responsiveness, and progressive web app support.
+\item Add content moderation, anti-cheating controls, question-bank randomization, and plagiarism-aware assignment features.
+\item Introduce multi-tenant support so different coaching centers or departments can manage separate course spaces.
+\end{itemize}
+
+\chapter{References}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{enumerate}[label={[\arabic*]},leftmargin=0.55in,labelsep=0.15in,itemsep=0.2em,topsep=0.2em]
+\item ScholarSphere Project Team, ``ScholarSphere source code and documentation,'' local project repository, Department of Electrical \& Computer Engineering, RUET, Rajshahi, Bangladesh, 2026.
+\item Meta Open Source, ``React documentation,'' React. [Online]. Available: \url{https://react.dev/}. [Accessed: Jul. 5, 2026].
+\item Vite Team, ``Vite documentation,'' Vite. [Online]. Available: \url{https://vite.dev/}. [Accessed: Jul. 5, 2026].
+\item OpenJS Foundation, ``Express.js documentation,'' Express. [Online]. Available: \url{https://expressjs.com/}. [Accessed: Jul. 5, 2026].
+\item MongoDB, Inc., ``MongoDB documentation,'' MongoDB. [Online]. Available: \url{https://www.mongodb.com/docs/}. [Accessed: Jul. 5, 2026].
+\item Mongoose, ``Mongoose documentation,'' Mongoose. [Online]. Available: \url{https://mongoosejs.com/docs/}. [Accessed: Jul. 5, 2026].
+\item Auth0, ``Introduction to JSON Web Tokens,'' JWT.io. [Online]. Available: \url{https://jwt.io/introduction}. [Accessed: Jul. 5, 2026].
+\item SSLCommerz, ``Developer documentation,'' SSLCommerz. [Online]. Available: \url{https://developer.sslcommerz.com/}. [Accessed: Jul. 5, 2026].
+\item Coursera, ``Coursera official website,'' Coursera. [Online]. Available: \url{https://www.coursera.org/}. [Accessed: Jul. 5, 2026].
+\item Udemy, ``Udemy Business official website,'' Udemy Business. [Online]. Available: \url{https://business.udemy.com/}. [Accessed: Jul. 5, 2026].
+\item Moodle, ``Moodle LMS,'' Moodle. [Online]. Available: \url{https://moodle.com/products/lms/}. [Accessed: Jul. 5, 2026].
+\item Moodle, ``Moodle community and statistics,'' Moodle.org. [Online]. Available: \url{https://moodle.org/}. [Accessed: Jul. 5, 2026].
+\item 10 Minute School, ``10 Minute School official website,'' 10 Minute School. [Online]. Available: \url{https://10minuteschool.com/}. [Accessed: Jul. 5, 2026].
+\item Shikho, ``Shikho official website,'' Shikho. [Online]. Available: \url{https://shikho.com/}. [Accessed: Jul. 5, 2026].
+\item Google, ``Gemini API documentation,'' Google AI for Developers. [Online]. Available: \url{https://ai.google.dev/}. [Accessed: Jul. 5, 2026].
+\end{enumerate}
+\endgroup
+
+\chapter{Appendices}
+
+\section{Appendix A: Source Code / GitHub Link}
+The project source code is available in the local ScholarSphere workspace. The main implementation directories are listed below. If the project is uploaded to GitHub later, the repository URL can be added in this appendix.
+\begin{itemize}
+\item Root documentation: README.md and ScholarSphere\_Documentation.md.
+\item Backend source: backend/app.js, backend/controllers, backend/models, backend/routes, backend/middleware, backend/config.
+\item Frontend source: frontend/src/App.jsx, frontend/src/pages, frontend/src/components, frontend/src/context, frontend/src/utils.
+\item Seed data and demonstration scripts: backend/seed*.js.
+\end{itemize}
+
+\section{Appendix B: Additional Screenshots}
+The following screenshots are recommended for final presentation or viva documentation. They can be captured from the running frontend at \url{http://localhost:5173} after starting both backend and frontend servers.
+\begin{itemize}
+\item Home page and course catalog.
+\item Course detail page with demo video and enrollment button.
+\item Student dashboard with enrolled courses.
+\item Learning page with video playlist and notes/exam links.
+\item Timed exam page and result solution page.
+\item Admin course, exam, note, and user management pages.
+\item Student progress chart page.
+\item AI chatbot interface for an enrolled student.
+\end{itemize}
+
+\section{Appendix C: User Manual}
+Installation and execution steps are listed below.
+\begin{enumerate}
+\item Open the project root directory: C:\textbackslash 2310057\textbackslash 2-1\textbackslash ECE 2100\textbackslash Education Platform\textbackslash ScholarSphere.
+\item Install backend packages by running \texttt{npm install} inside the backend directory.
+\item Create the required backend \texttt{.env} file with DATABASE\_URL, JWT\_SECRET, frontend URL, SSLCommerz sandbox credentials, email credentials, Cloudinary credentials, and Gemini API key as needed.
+\item Start the backend server with \texttt{npm run dev}. The default API server runs on \url{http://localhost:5000}.
+\item Install frontend packages by running \texttt{npm install} inside the frontend directory.
+\item Start the frontend with \texttt{npm run dev}. The default Vite app runs on \url{http://localhost:5173}.
+\item Run the seed scripts if demonstration users, courses, notes, exams, and coupons are required.
+\end{enumerate}
+
+Student workflow:
+\begin{itemize}
+\item Create an account or login with a seed student account.
+\item Browse courses, open a course detail page, and complete the enrollment/payment workflow.
+\item Open the student dashboard, continue learning, read notes, take exams, and view results.
+\item Use the chatbot only outside exam pages and only when enrolled in at least one course.
+\end{itemize}
+
+Teacher/Admin workflow:
+\begin{itemize}
+\item Login with a teacher or admin seed account.
+\item Create or update courses, add instructors, add class links, upload/manage notes, and create exams.
+\item Review users, enrollments, transactions, pending Facebook group approvals, statistics, and progress information.
+\end{itemize}
+
+Sample seed accounts depend on the seed script used. Existing seed files include student@ss.com, teacher@ss.com, admin, tanvir@ss.com, raouf@ss.com, and zaid@ss.com with demonstration passwords for local development only. These passwords must be changed before any public deployment.
+
+\end{document}

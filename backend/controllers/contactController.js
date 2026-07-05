@@ -29,11 +29,20 @@ const sendContactEmail = async (req, res) => {
 
     // Configure email transporter
     const transporter = nodemailer.createTransport({
-      service: 'gmail', // or use 'smtp' for custom SMTP
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
       auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
       },
+      family: 4, // Force IPv4 to prevent IPv6 routing blackholes
+      tls: {
+        rejectUnauthorized: false
+      },
+      connectionTimeout: 20000,
+      greetingTimeout: 20000,
+      socketTimeout: 30000
     });
 
     // Email content

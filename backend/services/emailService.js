@@ -20,24 +20,34 @@ function createTransporter() {
                 user: process.env.EMAIL_USER,
                 pass: process.env.EMAIL_PASS
             },
-            connectionTimeout: 10000,
-            greetingTimeout: 5000,
-            socketTimeout: 15000,
+            family: 4, // Force IPv4 to prevent IPv6 routing blackholes
+            tls: {
+                rejectUnauthorized: false
+            },
+            connectionTimeout: 20000,
+            greetingTimeout: 20000,
+            socketTimeout: 30000,
             pool: true,
             maxConnections: 5,
             maxMessages: 100
         });
     } else {
-        // Gmail Service (with App Password)
+        // Gmail Service (with App Password) - using explicit SSL on port 465 & IPv4
         return nodemailer.createTransport({
-            service: 'gmail',
+            host: 'smtp.gmail.com',
+            port: 465,
+            secure: true,
             auth: {
                 user: process.env.EMAIL_USER,
                 pass: process.env.EMAIL_PASS
             },
-            connectionTimeout: 10000,
-            greetingTimeout: 5000,
-            socketTimeout: 15000
+            family: 4, // Force IPv4 (resolves 'Greeting never received' error on Windows/Node.js)
+            tls: {
+                rejectUnauthorized: false
+            },
+            connectionTimeout: 20000,
+            greetingTimeout: 20000,
+            socketTimeout: 30000
         });
     }
 }
